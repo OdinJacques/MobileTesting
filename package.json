@@ -1,0 +1,17 @@
+{
+  "name": "appium-project",
+  "version": "1.0.0",
+  "description": "Appium 2 mobile automation project using WebdriverIO + UiAutomator2",
+  "scripts": {
+    "test": "node tests/android/sample.test.js",
+    "test:ios": "node tests/ios/sample.test.js",
+    "appium:start": "appium --base-path /wd/hub",
+    "appium:doctor": "appium-doctor --android"
+  },
+  "devDependencies": {
+    "webdriverio": "^8.11.2"
+  },
+  "keywords": ["appium", "mobile", "automation", "android", "ios"],
+  "author": "",
+  "license": "MIT"
+}

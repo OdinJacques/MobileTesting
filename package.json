@@ -1,17 +1,13 @@
 {
-  "name": "appium-project",
+  "name": "appium-android-tests",
   "version": "1.0.0",
-  "description": "Appium 2 mobile automation project using WebdriverIO + UiAutomator2",
+  "description": "Appium 2 Android Settings tests — 3 scenarios with screen objects and failure capture",
   "scripts": {
-    "test": "node tests/android/sample.test.js",
-    "test:ios": "node tests/ios/sample.test.js",
+    "test": "node test/settings.test.js",
     "appium:start": "appium --base-path /wd/hub",
     "appium:doctor": "appium-doctor --android"
   },
   "devDependencies": {
     "webdriverio": "^8.11.2"
-  },
-  "keywords": ["appium", "mobile", "automation", "android", "ios"],
-  "author": "",
-  "license": "MIT"
+  }
 }

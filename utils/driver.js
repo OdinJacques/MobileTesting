@@ -1,23 +1,25 @@
 /**
- * Driver utility — creates and tears down WebdriverIO sessions.
- * Usage:
- *   const { createDriver, quitDriver } = require('./utils/driver');
- *   const driver = await createDriver(wdOpts);
- *   await quitDriver(driver);
+ * driver.js
+ * Creates and tears down a WebdriverIO Appium session.
  */
 
 const { remote } = require('webdriverio');
+const { wdOpts } = require('../config/android.config');
 
-async function createDriver(options) {
-  const driver = await remote(options);
-  console.log('🚀 Appium session started');
+async function createDriver() {
+  const driver = await remote(wdOpts);
+  console.log('Session started');
   return driver;
 }
 
 async function quitDriver(driver) {
   if (driver) {
-    await driver.deleteSession();
-    console.log('🛑 Appium session ended');
+    try {
+      await driver.deleteSession();
+      console.log('Session ended\n');
+    } catch {
+      // already closed
+    }
   }
 }
 
